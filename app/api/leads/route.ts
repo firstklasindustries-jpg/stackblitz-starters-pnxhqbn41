@@ -1,0 +1,7 @@
+import { NextResponse } from "next/server";
+import { createRouteHandlerClient } from "@supabase/auth-helpers-nextjs";
+import { cookies } from "next/headers";
+const TABLE = "leads";
+export async function GET(){ const supabase=createRouteHandlerClient({ cookies }); const { data: { session } } = await supabase.auth.getSession(); if(!session) return NextResponse.json({error:"Unauthorized"},{status:401}); const { data, error } = await supabase.from(TABLE).select("*").order("created_at",{ascending:false}).limit(200); if(error) return NextResponse.json({error:error.message},{status:500}); return NextResponse.json(data||[]); }
+export async function POST(req: Request){ const supabase=createRouteHandlerClient({ cookies }); const payload=await req.json(); const { data, error } = await supabase.from(TABLE).insert({ name: payload.name, email: payload.email, phone: payload.phone||null, machine: payload.machine||{}, price: payload.price||{} }).select("*").single(); if(error) return NextResponse.json({error:error.message},{status:500}); return NextResponse.json({ ok:true, id:data.id }); }
+export async function DELETE(){ const supabase=createRouteHandlerClient({ cookies }); const { data: { session } } = await supabase.auth.getSession(); if(!session) return NextResponse.json({error:"Unauthorized"},{status:401}); const { error } = await supabase.from(TABLE).delete().neq("id",""); if(error) return NextResponse.json({error:error.message},{status:500}); return NextResponse.json({ ok:true }); }

@@ -1,0 +1,14 @@
+:root{ --bg:#f7f8fa; --card:#fff; --text:#222; --muted:#6b7280; --primary:#2563eb; --border:#e5e7eb }
+*{ box-sizing:border-box } body{ font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  background: var(--bg); color: var(--text); margin:0 }
+.container{ max-width:1100px; margin:0 auto; padding:32px 16px }
+.card{ background:var(--card); border:1px solid var(--border); border-radius:16px; padding:16px; box-shadow:0 2px 6px rgba(0,0,0,.04) }
+.grid{ display:grid; gap:16px } .grid-2{ grid-template-columns: 1fr 1fr } .grid-3{ grid-template-columns: 1fr 1fr 1fr }
+label{ display:block; font-size:14px; color:var(--muted) }
+input,select,textarea{ width:100%; padding:8px 10px; margin-top:6px; border:1px solid var(--border); border-radius:10px; background:#fff }
+textarea{ resize:vertical } button{ appearance:none; border:none; border-radius:12px; padding:10px 14px; background:var(--primary); color:#fff; cursor:pointer }
+button.secondary{ background:#111827 } button.ghost{ background:transparent; color:#111827; border:1px solid var(--border) }
+.btnrow{ display:flex; gap:10px; flex-wrap:wrap } .kv{ display:grid; grid-template-columns: 160px 1fr }
+.table{ width:100%; border-collapse: collapse; font-size:14px } .table th,.table td{ text-align:left; border-top:1px solid var(--border); padding:8px }
+.table thead th{ background:#f9fafb; border-top:none } .note{ font-size:12px; color:#6b7280 }
+a{ color: var(--primary); text-decoration:none } a:hover{text-decoration:underline }
